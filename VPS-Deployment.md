@@ -1,9 +1,9 @@
 # Deploying to a VPS (Docker + nginx or Caddy)
 
-This page covers running IPGrab on a real VPS behind a proper reverse proxy with TLS — the
-setup you want before pointing a real domain at it or sharing any capture links. IPGrab itself
+This page covers running Netra on a real VPS behind a proper reverse proxy with TLS — the
+setup you want before pointing a real domain at it or sharing any capture links. Netra itself
 stays exactly as lightweight either way: the container idles around **~24 MB RAM** and the
-image is **~23 MB** (see the [README](https://github.com/spignelon/ipgrab#readme)); the
+image is **~23 MB** (see the [README](https://github.com/spignelon/netra#readme)); the
 reverse proxy is what's doing the TLS termination work.
 
 Both setups below assume:
@@ -11,9 +11,9 @@ Both setups below assume:
 - A domain (or subdomain) with an **A record pointing at the VPS's IP**.
 - Ports `80` and `443` open (for the ACME HTTP-01 challenge / Let's Encrypt).
 
-## Common first step: keep IPGrab off the public port
+## Common first step: keep Netra off the public port
 
-In `docker-compose.yml`, change the `ports` mapping so IPGrab only listens on `localhost`, not
+In `docker-compose.yml`, change the `ports` mapping so Netra only listens on `localhost`, not
 on every interface — the reverse proxy is the only thing that should be reachable from the
 internet:
 
@@ -35,7 +35,7 @@ SESSION_SECRET=$(openssl rand -hex 32)
 ```
 
 `TRUST_PROXY=true` is safe **only** because the reverse proxy is now the sole way to reach the
-container (bound to `127.0.0.1`) — it tells IPGrab to trust the `X-Forwarded-For` header for
+container (bound to `127.0.0.1`) — it tells Netra to trust the `X-Forwarded-For` header for
 the real visitor IP instead of logging the proxy's own IP for every hit.
 
 ---
@@ -184,7 +184,7 @@ reloads nginx (`docker compose exec nginx nginx -s reload`) afterward.
 
 Visit `https://links.yourdomain.com/setup` to claim the admin account, then consider turning on
 [Conceal Mode](Conceal-Mode) from Settings before sharing any real capture links — the one-time
-`/setup` page always shows real IPGrab branding, so do this claim step before anyone else could
+`/setup` page always shows real Netra branding, so do this claim step before anyone else could
 possibly hit the domain.
 
 ## A note for the live-proxy clone engine specifically
@@ -193,4 +193,4 @@ possibly hit the domain.
 requires a secure context — either HTTPS (which both setups above provide) or `localhost` for
 local testing. Once you're behind real TLS via nginx or Caddy, the clone engine's normal
 Service-Worker path works exactly as it does locally over `http://localhost` — no separate
-configuration needed on IPGrab's side.
+configuration needed on Netra's side.

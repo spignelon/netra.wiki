@@ -3,7 +3,7 @@
 A toggle (Admin → Settings) that disguises the admin-facing surface — the login page,
 dashboard/page titles, and site favicon — as a generic self-hosted
 [Nextcloud](https://nextcloud.com) instance, so a casual visitor, port scanner, or a glance at
-your browser tab can't tell IPGrab is running here. Same idea as a red-team C2 team-server
+your browser tab can't tell Netra is running here. Same idea as a red-team C2 team-server
 hiding behind a bland login page: infrastructure OPSEC, not a mechanism aimed at other people.
 
 - **Cosmetic only.** The disguised login form still authenticates only your one real admin
@@ -29,7 +29,7 @@ hiding behind a bland login page: infrastructure OPSEC, not a mechanism aimed at
   thorough technical fingerprinting attempt.
 - **Doesn't cover first-run setup.** Conceal mode is a setting toggled from the authenticated
   dashboard, so it can only be turned on *after* your admin account already exists — the
-  one-time `/setup` claim page always shows real IPGrab branding. Finish setup and enable
+  one-time `/setup` claim page always shows real Netra branding. Finish setup and enable
   conceal mode *before* pointing a public subdomain at this instance or sharing any capture
   links.
 - The icon used is an original blue "cloud" mark evocative of Nextcloud's brand color, not a

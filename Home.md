@@ -1,8 +1,8 @@
-# IPGrab Wiki
+# Netra Wiki
 
-IPGrab is a self-hosted IP address, device, and location intelligence toolkit for
+Netra is a self-hosted IP address, device, and location intelligence toolkit for
 **authorized** security assessments — OSINT gathering, phishing-simulation exercises, and
-physical/remote audit engagements. See the main [README](https://github.com/spignelon/ipgrab#readme)
+physical/remote audit engagements. See the main [README](https://github.com/spignelon/netra#readme)
 for the quick-start and the usage disclaimer — **read the disclaimer before deploying this.**
 
 It's lightweight by design: a single static Go binary, no cgo/JVM/Node runtime, ~23 MB Docker

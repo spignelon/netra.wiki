@@ -3,7 +3,7 @@
 ## Docker (recommended)
 
 ```bash
-git clone https://github.com/spignelon/ipgrab.git && cd ipgrab
+git clone https://github.com/spignelon/netra.git && cd netra
 cp .env.example .env
 # edit .env — at minimum set BASE_URL and SESSION_SECRET:
 #   openssl rand -hex 32   (paste the output as SESSION_SECRET)
