@@ -11,7 +11,6 @@
 - [Architecture](Architecture)
 - [Database Migrations](Database-Migrations)
 - [GHCR Image Publishing](GHCR-Image-Publishing)
-- [Auto-Deploy on Release](Auto-Deploy-on-Release)
 - [Testing](Testing)
 
 [← Back to README](https://github.com/spignelon/netra#readme)
