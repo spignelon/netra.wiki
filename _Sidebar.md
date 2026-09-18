@@ -10,6 +10,7 @@
 - [Known Limitations](Known-Limitations)
 - [Architecture](Architecture)
 - [Database Migrations](Database-Migrations)
+- [GHCR Image Publishing](GHCR-Image-Publishing)
 - [Testing](Testing)
 
 [← Back to README](https://github.com/spignelon/netra#readme)
