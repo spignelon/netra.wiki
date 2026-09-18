@@ -9,6 +9,7 @@
 - [Conceal Mode](Conceal-Mode)
 - [Known Limitations](Known-Limitations)
 - [Architecture](Architecture)
+- [Database Migrations](Database-Migrations)
 - [Testing](Testing)
 
 [← Back to README](https://github.com/spignelon/netra#readme)

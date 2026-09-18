@@ -5,8 +5,11 @@
 - **Backend:** Go 1.26, standard-library `net/http` (pattern-based `ServeMux`, Go 1.22+ syntax
   like `"GET /s/{slug}"`), no web framework.
 - **Database:** SQLite via the pure-Go `modernc.org/sqlite` driver — no cgo, single static
-  binary. Schema (`internal/db/schema.sql`) is embedded and applied idempotently
-  (`CREATE TABLE IF NOT EXISTS`) on every startup; there's no migration framework.
+  binary. Schema is managed by real, versioned migrations
+  (`github.com/pressly/goose/v3`, SQL files under `internal/db/migrations/`, embedded via
+  `//go:embed`), applied automatically on every startup — no separate migrate command to run
+  before/alongside the app. See [Database Migrations](Database-Migrations) for how upgrades
+  (including from any pre-migration-framework install) are handled safely.
 - **Frontend:** server-rendered `html/template` pages + vanilla JS. Chart.js (dashboard graphs)
   and Leaflet (link-detail map) are vendored locally under `web/static/` — no CDN dependency at
   runtime except OpenStreetMap map tiles themselves.
