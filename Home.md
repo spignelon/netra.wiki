@@ -27,6 +27,7 @@ VPS, and the limitations that are inherent to the architecture (not bugs waiting
 | **[Architecture](Architecture)** | Package layout and tech stack. |
 | **[Database Migrations](Database-Migrations)** | The versioned migration system, how existing installs upgrade safely, and how to add a schema change. |
 | **[GHCR Image Publishing](GHCR-Image-Publishing)** | How the `latest`/`edge`/`vX.Y.Z` Docker images get built and published automatically. |
+| **[Auto-Deploy on Release](Auto-Deploy-on-Release)** | Optional: automatically pull and restart a server on every release, without giving GitHub SSH access. |
 | **[Testing](Testing)** | The end-to-end test suite, and how to run it. |
 
 ## At a glance
