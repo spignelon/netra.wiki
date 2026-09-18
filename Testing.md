@@ -4,7 +4,7 @@
 
 A real end-to-end test suite drives the whole application over actual HTTP, against a temp
 SQLite database — no mocking of internal packages. Each test spins up a fresh instance via
-`internal/app.NewMux` (the exact same route table `cmd/ipgrab/main.go` builds) wrapped in an
+`internal/app.NewMux` (the exact same route table `cmd/netra/main.go` builds) wrapped in an
 `httptest.Server`.
 
 Run it:

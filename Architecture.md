@@ -26,7 +26,7 @@ executable plus its SQLite data volume.
 ## Package layout (`internal/`)
 
 - **`app`** — wires the full HTTP route table (`NewMux`) into a single `http.Handler`. Both
-  `cmd/ipgrab/main.go` and the end-to-end test suite build from this exact function, so they
+  `cmd/netra/main.go` and the end-to-end test suite build from this exact function, so they
   can never drift into two different route tables.
 - **`config`** — env-var loading. Generates an ephemeral session key with a warning if
   `SESSION_SECRET` is unset.

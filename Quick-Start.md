@@ -14,21 +14,28 @@ docker compose up -d --build
 Visit `BASE_URL` (e.g. `http://localhost:8080`) — you'll land on `/setup` to create the one
 admin account. After that, log in at `/login` and you're on the dashboard.
 
-Data (the SQLite database and any uploaded pixel images) persists in the `ipgrab_data` Docker
+Data (the SQLite database and any uploaded pixel images) persists in the `netra_data` Docker
 named volume, so `docker compose down` / `up` won't lose anything. If you'd rather have the
 database file directly accessible on the host, edit `docker-compose.yml` to bind-mount a local
 folder instead (`./data:/data`) — make sure that folder is writable by UID 100 (the
-container's non-root `ipgrab` user), e.g. `mkdir -p data && chown 100:101 data`.
+container's non-root `netra` user), e.g. `mkdir -p data && chown 100:101 data`.
 
 ## Running without Docker
 
 ```bash
-go build -o ipgrab ./cmd/ipgrab
-SESSION_SECRET=$(openssl rand -hex 32) BASE_URL=http://localhost:8080 ./ipgrab
+go build -o netra ./cmd/netra
+SESSION_SECRET=$(openssl rand -hex 32) BASE_URL=http://localhost:8080 ./netra
 ```
 
 Requires Go 1.26+. The sqlite driver is pure Go (`modernc.org/sqlite`), so no cgo/gcc toolchain
-is needed.
+is needed — this also means Netra builds and runs unmodified on **[Termux on Android](Termux)**.
+
+## Exposing a local instance publicly without a VPS
+
+For quick testing/demos, **[ngrok](Ngrok-Tunnel)** gives a local instance (Docker or bare
+binary) a public HTTPS URL in one command — no domain, no reverse proxy config. Not a
+substitute for [VPS Deployment](VPS-Deployment) for a real engagement, but useful for a fast
+end-to-end test of a capture link from an actual phone/browser.
 
 ## Running behind a reverse proxy / on the public internet
 

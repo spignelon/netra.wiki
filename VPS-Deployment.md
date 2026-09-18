@@ -19,7 +19,7 @@ internet:
 
 ```yaml
 services:
-  ipgrab:
+  netra:
     # ...
     ports:
       - "127.0.0.1:8080:8080"   # was "8080:8080"
@@ -47,14 +47,14 @@ the same `docker-compose.yml`:
 
 ```yaml
 services:
-  ipgrab:
+  netra:
     build: .
     restart: unless-stopped
     env_file: .env
     ports:
       - "127.0.0.1:8080:8080"
     volumes:
-      - ipgrab_data:/data
+      - netra_data:/data
 
   caddy:
     image: caddy:2-alpine
@@ -67,10 +67,10 @@ services:
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
-      - ipgrab
+      - netra
 
 volumes:
-  ipgrab_data:
+  netra_data:
   caddy_data:
   caddy_config:
 ```
@@ -79,7 +79,7 @@ volumes:
 
 ```caddyfile
 links.yourdomain.com {
-    reverse_proxy ipgrab:8080
+    reverse_proxy netra:8080
 }
 ```
 
@@ -127,7 +127,7 @@ http {
         ssl_certificate_key /etc/letsencrypt/live/links.yourdomain.com/privkey.pem;
 
         location / {
-            proxy_pass http://ipgrab:8080;
+            proxy_pass http://netra:8080;
             proxy_set_header Host $host;
             proxy_set_header X-Real-IP $remote_addr;
             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -144,14 +144,14 @@ log the real visitor IP — don't drop them.
 
 ```yaml
 services:
-  ipgrab:
+  netra:
     build: .
     restart: unless-stopped
     env_file: .env
     ports:
       - "127.0.0.1:8080:8080"
     volumes:
-      - ipgrab_data:/data
+      - netra_data:/data
 
   nginx:
     image: nginx:alpine
@@ -164,10 +164,10 @@ services:
       - ./certbot/conf:/etc/letsencrypt:ro
       - ./certbot/www:/var/www/certbot:ro
     depends_on:
-      - ipgrab
+      - netra
 
 volumes:
-  ipgrab_data:
+  netra_data:
 ```
 
 ```bash

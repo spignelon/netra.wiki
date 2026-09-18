@@ -2,6 +2,8 @@
 
 - [Quick Start](Quick-Start)
 - [VPS Deployment](VPS-Deployment)
+- [ngrok Tunnel](Ngrok-Tunnel)
+- [Termux (Android)](Termux)
 - [Link Types](Link-Types)
 - [Live-Proxy Clone Engine](Live-Proxy-Clone-Engine)
 - [Conceal Mode](Conceal-Mode)
