@@ -3,21 +3,21 @@
 ## Docker — prebuilt image from GHCR (recommended)
 
 Pulls a ready-built image instead of compiling Go locally — the difference that matters on a
-weak/shared-CPU VPS, where `docker compose up --build` can otherwise peg the whole machine for
-the duration of the build. No repo clone needed either:
+weak/shared-CPU VPS, where building from source can otherwise peg the whole machine for the
+duration of the build. No repo clone needed:
 
 ```bash
-curl -O https://raw.githubusercontent.com/spignelon/netra/main/docker-compose.ghcr.yml
-SESSION_SECRET=$(openssl rand -hex 32) BASE_URL=http://YOUR_HOST:8080 \
-  docker compose -f docker-compose.ghcr.yml up -d
+docker run -d --name netra -p 8080:8080 \
+  -e BASE_URL=http://YOUR_HOST:8080 \
+  -e SESSION_SECRET=$(openssl rand -hex 32) \
+  -v netra_data:/data \
+  ghcr.io/spignelon/netra:latest
 ```
 
-No `.env` file required for this — every variable can be passed inline as shown above (or
-shell-exported, or put in a `.env` file next to `docker-compose.ghcr.yml` if you prefer that;
-inline/shell-exported values always win over a `.env` file's value for the same variable, see
-[Configuration reference](#configuration-reference) below).
+Add `-e TRUST_PROXY=true`/`-e COOKIE_SECURE=true` the same way once behind a reverse proxy — see
+[Configuration reference](#configuration-reference) below for the full variable list.
 
-**Which image tag you get** (`docker-compose.ghcr.yml`'s `NETRA_TAG`, default `latest`):
+**Which image tag you get**:
 
 | Tag | Built from | When to use |
 |---|---|---|
@@ -25,11 +25,16 @@ inline/shell-exported values always win over a `.env` file's value for the same 
 | `vX.Y.Z` | A specific release, e.g. `v1.3.0` | Pin an exact version for reproducibility. |
 | `edge` | Every push to `main` | Testing the newest changes ahead of a release. **Not guaranteed stable** — main can move faster than releases are cut. |
 
-Switch tags with `NETRA_TAG=edge docker compose -f docker-compose.ghcr.yml up -d` (or `NETRA_TAG=v1.3.0` for a pin). All three tags are published automatically by
+Swap the tag at the end of the image name (`ghcr.io/spignelon/netra:edge`, `:v1.3.0`, ...) to
+pick a different one. All three are published automatically by
 [GitHub Actions](https://github.com/spignelon/netra/actions) on every push/release — see
 [GHCR Image Publishing](GHCR-Image-Publishing) for exactly how.
 
-## Docker — build from source
+## Docker — clone the repo and use `docker-compose.yml`
+
+The same file works for both the prebuilt image and building from source — it declares both
+`image: ghcr.io/spignelon/netra:latest` and `build: .`, so which one actually runs depends only
+on whether you pass `--build`:
 
 ```bash
 git clone https://github.com/spignelon/netra.git && cd netra
@@ -37,17 +42,18 @@ cp .env.example .env
 # edit .env — at minimum set BASE_URL and SESSION_SECRET:
 #   openssl rand -hex 32   (paste the output as SESSION_SECRET)
 
-docker compose up -d --build
+docker compose up -d          # pulls the prebuilt ghcr.io/spignelon/netra:latest image
+# docker compose up -d --build   # or: build from this checkout's source instead
 ```
 
 Visit `BASE_URL` (e.g. `http://localhost:8080`) — you'll land on `/setup` to create the one
 admin account. After that, log in at `/login` and you're on the dashboard.
 
 Data (the SQLite database and any uploaded pixel images) persists in the `netra_data` Docker
-named volume, so `docker compose down` / `up` won't lose anything (same for the GHCR path
-above). If you'd rather have the database file directly accessible on the host, edit
-`docker-compose.yml` to bind-mount a local folder instead (`./data:/data`) — make sure that
-folder is writable by UID 100 (the container's non-root `netra` user), e.g.
+named volume (or the volume named in the `docker run` command above), so `docker compose down` /
+`up` won't lose anything. If you'd rather have the database file directly accessible on the
+host, edit `docker-compose.yml` to bind-mount a local folder instead (`./data:/data`) — make
+sure that folder is writable by UID 100 (the container's non-root `netra` user), e.g.
 `mkdir -p data && chown 100:101 data`.
 
 ## Running without Docker
