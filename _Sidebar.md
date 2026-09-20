@@ -4,6 +4,7 @@
 - [VPS Deployment](VPS-Deployment)
 - [ngrok Tunnel](Ngrok-Tunnel)
 - [Termux (Android)](Termux)
+- [Admin Dashboard Guide](Admin-Dashboard-Guide)
 - [Link Types](Link-Types)
 - [Live-Proxy Clone Engine](Live-Proxy-Clone-Engine)
 - [Conceal Mode](Conceal-Mode)

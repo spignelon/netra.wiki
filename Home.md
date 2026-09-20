@@ -20,6 +20,7 @@ VPS, and the limitations that are inherent to the architecture (not bugs waiting
 | **[VPS Deployment](VPS-Deployment)** | Hosting behind nginx or Caddy on a real VPS, with TLS — full configs for both. |
 | **[ngrok Tunnel](Ngrok-Tunnel)** | Exposing a local instance with a public HTTPS URL for testing/demos — no domain or VPS needed. |
 | **[Termux (Android)](Termux)** | Building and running Netra directly on a phone, no root required. |
+| **[Admin Dashboard Guide](Admin-Dashboard-Guide)** | Navigating the admin surface: Dashboard, Links, Events, Settings, and which rows/elements are clickable. |
 | **[Link Types](Link-Types)** | The four capture-link types in detail: redirect, pixel, GPS decoy, and Clone/Preview. |
 | **[Live-Proxy Clone Engine](Live-Proxy-Clone-Engine)** | How Clone/Preview and GPS-decoy clone pages work: the Service Worker mechanism, the SSRF guard, why it's built this way. |
 | **[Conceal Mode](Conceal-Mode)** | Disguising the admin surface as a Nextcloud instance: what it does and doesn't protect against. |
