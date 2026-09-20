@@ -1,13 +1,27 @@
 # Conceal Mode
 
-A toggle (Admin → Settings) that disguises the **login page** — its title, favicon, and look —
-as a generic self-hosted [Nextcloud](https://nextcloud.com) instance, so a non-admin visitor who
-only has the instance URL (or a shared/shortened/cloned link) and hasn't logged in can't tell
-Netra is running here. Same idea as a red-team C2 team-server hiding behind a bland login page:
+A toggle (Admin → Settings) that disguises the **login page**, so a non-admin visitor who only
+has the instance URL (or a shared/shortened/cloned link) and hasn't logged in can't tell Netra
+is running here. Same idea as a red-team C2 team-server hiding behind a bland login page:
 infrastructure OPSEC, not a mechanism aimed at other people. This has been the feature's intent
 since it was created — protecting a *non-admin* visitor at the gate — not disguising the
 admin's own authenticated session, which is the one thing it was narrowed to stop doing (see
 "Scope, precisely" below).
+
+Two disguise styles, picked independently of the on/off toggle itself (Settings → Conceal mode
+→ Disguise style):
+
+- **Nextcloud login page** (the original, and still the default) — a replica login screen, title,
+  and favicon, described below.
+- **HTTP Basic Auth** — no login page at all. An unauthenticated request gets the browser's own
+  native username/password prompt (a `WWW-Authenticate: Basic` challenge, handled entirely by
+  the application itself, not a reverse-proxy config, so it works the same regardless of what's
+  in front of it). There's no markup, title, or favicon to fingerprint as any particular
+  software — just a blank credential dialog, which is common enough on random admin
+  consoles/routers/NAS boxes/dev tools that it gives away nothing. The realm string shown in
+  that prompt is a deliberately generic `"Restricted"`. Entering the real admin credentials
+  transparently creates a normal session — same login throttle, same cookie, same everything
+  downstream as the form-based path.
 
 - **Cosmetic only.** The disguised login form still authenticates only your one real admin
   account, exactly like the normal login page — nothing extra is captured, logged, or stored
@@ -58,11 +72,21 @@ favicon untouched, since that page is the target's actual HTML, byte for byte).
 
 ## Implementation notes
 
-Stored as a key/value pair in the generic `settings` table
-(`db.GetSetting`/`SetSetting`, plus typed `ConcealEnabled`/`SetConcealEnabled` wrappers).
-`Handler` caches the current value in an `atomic.Bool` (loaded at startup) so every request —
-including unauthenticated ones like `/login` and `/favicon.ico` — can check it without a DB
-round trip; `ToggleConceal` updates both the DB and the cache together.
+Stored as key/value pairs in the generic `settings` table: `ConcealEnabled`/`SetConcealEnabled`
+for the on/off toggle, `ConcealStyle`/`SetConcealStyle` ("nextcloud"/"basic_auth") for the
+disguise style. `Handler` caches both in memory (loaded at startup) so every request —
+including unauthenticated ones like `/login` and `/favicon.ico` — can check them without a DB
+round trip; `ToggleConceal`/`SaveConcealStyle` update the DB and the cache together.
+
+`internal/auth.Manager` keeps its **own** small copy of these two settings
+(`SetConcealed`/`SetBasicAuthStyle`), updated by the same settings-save handlers alongside
+`Handler`'s copy — it can't import the `handlers` package to ask `Handler` directly, and it's
+`Manager.RequireAuth` (not `Handler`) that needs to decide, for every unauthenticated admin
+request, whether to redirect to `/login` or issue the Basic Auth challenge. A successful Basic
+Auth check reuses `Manager.Login` (the exact same session-creation path form-based login uses),
+and the login-attempt throttle (`internal/auth/throttle.go`, moved there from `internal/handlers`
+for exactly this reason) is shared between both paths, so switching disguise styles can't be
+used to dodge a lockout.
 
 The shared `render()` helper injects **two** related-but-different booleans into every
 template's data map:
